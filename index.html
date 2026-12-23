@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FMU Viva Questions</title>
+<meta name="description" content="FMU viva questions by block and subject — Anatomy, Biochemistry and Physiology, internal and external viva questions.">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --ink: #14191f;
+    --muted: #5c646d;
+    --border: #e4e0d8;
+    --accent: #0b4f3a;
+    --accent-ink: #ffffff;
+    --gold: #c6922b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10151a;
+      --surface: #1a2129;
+      --ink: #eef2f5;
+      --muted: #a7b2bd;
+      --border: #2c3641;
+      --accent: #2e9e76;
+      --accent-ink: #08130e;
+      --gold: #d9a93f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { text-align: center; padding: 28px 0 8px; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 8px; }
+  .tagline { color: var(--muted); margin: 0; font-size: 1.05rem; }
+  .crumbs { margin: 18px 0 6px; font-size: 1rem; }
+  .crumbs a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .crumbs span { color: var(--muted); }
+  h2 { font-size: 1.6rem; margin: 14px 0 4px; line-height: 1.25; }
+  .hint { color: var(--muted); margin: 0 0 18px; }
+  .cards { display: grid; gap: 14px; margin-top: 16px; }
+  .card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--gold);
+    border-radius: 14px;
+    padding: 20px 18px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .card:active, .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .card .title { font-size: 1.45rem; font-weight: 700; display: block; }
+  .card .sub { color: var(--muted); font-size: 1rem; display: block; margin-top: 2px; }
+  section.questions { margin-top: 26px; }
+  section.questions h3 {
+    font-size: 1.3rem;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  ol.q-list { margin: 0; padding-left: 1.6em; }
+  ol.q-list li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .coming-soon {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 22px 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  footer .credit { color: var(--ink); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>FMU Viva Questions</h1>
+    <p class="tagline">Block-wise viva questions for FMU students</p>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <footer>
+    <div class="credit">Dr. Habib Ullah Batch 30 FMU</div>
+    <div>For educational purposes only.</div>
+  </footer>
+</div>
+
+<script src="questions.js"></script>
+<script>
+(function () {
+  var app = document.getElementById("app");
+
+  function esc(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function countQuestions(subject) {
+    return subject.internal.length + subject.external.length;
+  }
+
+  function blockCount(block) {
+    return block.subjects.reduce(function (sum, s) { return sum + countQuestions(s); }, 0);
+  }
+
+  function countLabel(n) {
+    if (n === 0) return "Questions coming soon";
+    return n + (n === 1 ? " question" : " questions");
+  }
+
+  function renderHome() {
+    var html = '<h2>Choose your block</h2>' +
+      '<p class="hint">Tap a block to see its subjects.</p><div class="cards">';
+    VIVA_DATA.blocks.forEach(function (block) {
+      html += '<a class="card" href="#/' + block.id + '">' +
+        '<span class="title">' + esc(block.name) + '</span>' +
+        '<span class="sub">Anatomy &middot; Biochemistry &middot; Physiology &mdash; ' +
+        countLabel(blockCount(block)) + '</span></a>';
+    });
+    html += "</div>";
+    app.innerHTML = html;
+  }
+
+  function findBlock(id) {
+    return VIVA_DATA.blocks.filter(function (b) { return b.id === id; })[0];
+  }
+
+  function renderBlock(block) {
+    var html = '<nav class="crumbs"><a href="#/">Home</a> <span>&rsaquo; ' +
+      esc(block.name) + '</span></nav>' +
+      '<h2>' + esc(block.name) + '</h2>' +
+      '<p class="hint">Choose a subject.</p><div class="cards">';
+    block.subjects.forEach(function (subject) {
+      html += '<a class="card" href="#/' + block.id + '/' + subject.id + '">' +
+        '<span class="title">' + esc(subject.name) + '</span>' +
+        '<span class="sub">Internal &middot; External &mdash; ' +
+        countLabel(countQuestions(subject)) + '</span></a>';
+    });
+    html += "</div>";
+    app.innerHTML = html;
+  }
+
+  function questionSection(title, questions) {
+    var html = '<section class="questions"><h3>' + esc(title) + "</h3>";
+    if (!questions.length) {
+      html += '<div class="coming-soon">Questions coming soon.</div>';
+    } else {
+      html += '<ol class="q-list">';
+      questions.forEach(function (q) {
+        html += "<li>" + esc(q) + "</li>";
+      });
+      html += "</ol>";
+    }
+    return html + "</section>";
+  }
+
+  function renderSubject(block, subject) {
+    app.innerHTML =
+      '<nav class="crumbs"><a href="#/">Home</a> <span>&rsaquo;</span> ' +
+      '<a href="#/' + block.id + '">' + esc(block.name) + '</a> ' +
+      '<span>&rsaquo; ' + esc(subject.name) + '</span></nav>' +
+      '<h2>' + esc(subject.name) + " &mdash; " + esc(block.name) + "</h2>" +
+      questionSection("Internal Viva Questions", subject.internal) +
+      questionSection("External Viva Questions", subject.external);
+  }
+
+  function route() {
+    var parts = window.location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+    if (!parts.length) { renderHome(); return; }
+    var block = findBlock(parts[0]);
+    if (!block) { renderHome(); return; }
+    if (parts.length === 1) { renderBlock(block); return; }
+    var subject = block.subjects.filter(function (s) { return s.id === parts[1]; })[0];
+    if (!subject) { renderBlock(block); return; }
+    renderSubject(block, subject);
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
