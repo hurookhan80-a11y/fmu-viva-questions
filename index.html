@@ -75,6 +75,17 @@
     padding: 14px 16px;
     margin-bottom: 12px;
   }
+  .examiner {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 10px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
   .coming-soon {
     background: var(--surface);
     border: 1px dashed var(--border);
@@ -124,7 +135,8 @@
   }
 
   function countQuestions(subject) {
-    return subject.internal.length + subject.external.length;
+    return subject.internal.length + subject.external.length +
+      (subject.notConfirmed ? subject.notConfirmed.length : 0);
   }
 
   function blockCount(block) {
@@ -161,7 +173,7 @@
     block.subjects.forEach(function (subject) {
       html += '<a class="card" href="#/' + block.id + '/' + subject.id + '">' +
         '<span class="title">' + esc(subject.name) + '</span>' +
-        '<span class="sub">Internal &middot; External &mdash; ' +
+        '<span class="sub">Internal &middot; External &middot; Not Confirmed &mdash; ' +
         countLabel(countQuestions(subject)) + '</span></a>';
     });
     html += "</div>";
@@ -175,7 +187,13 @@
     } else {
       html += '<ol class="q-list">';
       questions.forEach(function (q) {
-        html += "<li>" + esc(q) + "</li>";
+        if (typeof q === "object" && q !== null) {
+          html += "<li>" + esc(q.q) +
+            (q.examiner ? '<span class="examiner">' + esc(q.examiner) + "</span>" : "") +
+            "</li>";
+        } else {
+          html += "<li>" + esc(q) + "</li>";
+        }
       });
       html += "</ol>";
     }
@@ -189,7 +207,10 @@
       '<span>&rsaquo; ' + esc(subject.name) + '</span></nav>' +
       '<h2>' + esc(subject.name) + " &mdash; " + esc(block.name) + "</h2>" +
       questionSection("Internal Viva Questions", subject.internal) +
-      questionSection("External Viva Questions", subject.external);
+      questionSection("External Viva Questions", subject.external) +
+      (subject.notConfirmed && subject.notConfirmed.length
+        ? questionSection("Not Confirmed (Internal / External)", subject.notConfirmed)
+        : "");
   }
 
   function route() {
