@@ -222,8 +222,18 @@
     return entry.type === "note";
   }
 
+  function isVideo(entry) {
+    return entry.type === "video";
+  }
+
   function blockPdfCount(block) {
-    return block.pdfs.filter(function (e) { return !isNote(e); }).length;
+    return block.pdfs.filter(function (e) {
+      return !isNote(e) && !isVideo(e);
+    }).length;
+  }
+
+  function blockVideoCount(block) {
+    return block.pdfs.filter(isVideo).length;
   }
 
   function blockNoteCount(block) {
@@ -240,6 +250,15 @@
     return OSPE_DATA.blocks.reduce(function (sum, b) { return sum + blockNoteCount(b); }, 0);
   }
 
+  function ospeVideoCount() {
+    if (typeof OSPE_DATA === "undefined") return 0;
+    return OSPE_DATA.blocks.reduce(function (sum, b) { return sum + blockVideoCount(b); }, 0);
+  }
+
+  function videoCountLabel(n) {
+    return n + (n === 1 ? " video" : " videos");
+  }
+
   function pdfCountLabel(n) {
     if (n === 0) return "No PDFs yet";
     return n + (n === 1 ? " PDF" : " PDFs");
@@ -247,8 +266,12 @@
 
   function ospeEntryLabel(block) {
     var pdfs = blockPdfCount(block);
+    var videos = blockVideoCount(block);
     var notes = blockNoteCount(block);
     var label = pdfCountLabel(pdfs);
+    if (videos) {
+      label += ", " + videoCountLabel(videos);
+    }
     if (notes) {
       label += " + " + notes + (notes === 1 ? " note" : " notes");
     }
@@ -266,12 +289,13 @@
     });
     html += "</div>" +
       '<h2>OSPE Material</h2>' +
-      '<p class="hint">OSPE material by block. Open PDFs in browser or download.</p>' +
+      '<p class="hint">OSPE material by block. Open PDFs, play videos, or download.</p>' +
       '<div class="cards">' +
       '<a class="card" href="#/ospe">' +
       '<span class="title">OSPE</span>' +
       '<span class="sub">Block A &middot; Block B &middot; Block C &mdash; ' +
       pdfCountLabel(ospePdfCount()) +
+      (ospeVideoCount() ? ", " + videoCountLabel(ospeVideoCount()) : "") +
       (ospeNoteCount()
         ? " + " + ospeNoteCount() + (ospeNoteCount() === 1 ? " note" : " notes")
         : "") +
@@ -436,6 +460,21 @@
       "</div></div>";
   }
 
+  function videoItemHtml(block, video, showBlock) {
+    var href = esc(video.file);
+    var downloadHref = esc(video.download || video.file);
+    var isExternal = /^https?:\/\//i.test(video.download || video.file);
+    return '<div class="pdf-item">' +
+      '<span class="pdf-title">' + esc(video.title) + '</span>' +
+      (showBlock ? '<span class="pdf-block">' + esc(block.name) + '</span>' : "") +
+      '<div class="pdf-actions">' +
+      '<a class="pdf-btn" href="' + href + '" target="_blank" rel="noopener">Play Video</a>' +
+      '<a class="pdf-btn secondary" href="' + downloadHref + '"' +
+      (isExternal ? ' target="_blank" rel="noopener"' : " download") +
+      '>Download</a>' +
+      "</div></div>";
+  }
+
   function notePlainText(note) {
     return [note.title].concat(note.lines).join("\n");
   }
@@ -456,9 +495,9 @@
   }
 
   function ospeItemHtml(block, entry, showBlock) {
-    return isNote(entry)
-      ? noteItemHtml(block, entry, showBlock)
-      : pdfItemHtml(block, entry, showBlock);
+    if (isNote(entry)) return noteItemHtml(block, entry, showBlock);
+    if (isVideo(entry)) return videoItemHtml(block, entry, showBlock);
+    return pdfItemHtml(block, entry, showBlock);
   }
 
   app.addEventListener("click", function (event) {
@@ -534,7 +573,7 @@
       '<a href="#/ospe">OSPE</a> <span>&rsaquo; ' + esc(block.name) + '</span></nav>' +
       '<h2>OSPE &mdash; ' + esc(block.name) + '</h2>' +
       '<p class="hint">' + ospeEntryLabel(block) +
-      '. Open PDFs in browser or download; notes can be copied.</p>';
+      '. Open PDFs, play videos, or download; notes can be copied.</p>';
     if (!block.pdfs.length) {
       html += '<div class="coming-soon">No PDFs yet.</div>';
     } else {

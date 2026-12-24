@@ -12,6 +12,10 @@
 //              If omitted, the file link is used for both buttons.
 // Every PDF entry gets an Open button (view in browser) and a Download button.
 //
+// A video is one entry: { title: "...", type: "video", file: "...", download: "..." }
+//   Play Video opens the Drive view link (plays in browser); Download is the
+//   Drive direct-download link. Videos are counted separately from PDFs.
+//
 // A text note is one entry: { title: "...", type: "note", lines: ["...", ...] }
 //   lines    — written exactly as given, never reworded; shown on the page
 //              with a Copy button that copies the title and every line.
@@ -114,6 +118,51 @@ const OSPE_DATA = {
           title: "Physio OSPE Material 1st Yr MBBS",
           file: "https://drive.google.com/file/d/1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2/view?usp=drivesdk",
           download: "https://drive.google.com/uc?id=1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2&export=download"
+        },
+        {
+          title: "Anatomy Manual",
+          file: "https://drive.google.com/file/d/1Bw3Yv1KJQ63K8xkhfh3GyDyfyLCAccqD/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1Bw3Yv1KJQ63K8xkhfh3GyDyfyLCAccqD&export=download"
+        },
+        {
+          title: "Grays Anatomy Marked Cards of Anatomy Department",
+          file: "https://drive.google.com/file/d/1JS1TdP7h70p0GbOlLzOj-jq7vi6zMfun/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1JS1TdP7h70p0GbOlLzOj-jq7vi6zMfun&export=download"
+        },
+        {
+          title: "Physio Practicals",
+          file: "https://drive.google.com/file/d/1DAVLvPTc8KllRiSnXex5sCuaPB0UFYh2/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1DAVLvPTc8KllRiSnXex5sCuaPB0UFYh2&export=download"
+        },
+        {
+          title: "LL (1)",
+          type: "video",
+          file: "https://drive.google.com/file/d/1If_GMgyVJR7s0vN1nj-bWHleifFX0iKa/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1If_GMgyVJR7s0vN1nj-bWHleifFX0iKa&export=download"
+        },
+        {
+          title: "LL (2)",
+          type: "video",
+          file: "https://drive.google.com/file/d/1OmnRj-kQ49MpLaHqzwM7qWzxujSUYAEz/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1OmnRj-kQ49MpLaHqzwM7qWzxujSUYAEz&export=download"
+        },
+        {
+          title: "LL (3)",
+          type: "video",
+          file: "https://drive.google.com/file/d/1us9d6AWX56DLVBBSQRMtrYhNzFQVQ_0f/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1us9d6AWX56DLVBBSQRMtrYhNzFQVQ_0f&export=download"
+        },
+        {
+          title: "UL (1)",
+          type: "video",
+          file: "https://drive.google.com/file/d/1WRFVUT_6G5IijpMaIEZw8iRzLzbBzlHw/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1WRFVUT_6G5IijpMaIEZw8iRzLzbBzlHw&export=download"
+        },
+        {
+          title: "UL (2)",
+          type: "video",
+          file: "https://drive.google.com/file/d/1UD6s19tO6HEWj1KiC9wq9RBfq6kVbRXE/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1UD6s19tO6HEWj1KiC9wq9RBfq6kVbRXE&export=download"
         }
       ]
     },
@@ -150,6 +199,54 @@ const OSPE_DATA = {
           title: "Physio OSPE Material 1st Yr MBBS",
           file: "https://drive.google.com/file/d/1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2/view?usp=drivesdk",
           download: "https://drive.google.com/uc?id=1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2&export=download"
+        },
+        {
+          title: "Diaphragm model",
+          type: "video",
+          file: "https://drive.google.com/file/d/1vMOOySp1ZHGDQi_9MItFaontruG52FMf/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1vMOOySp1ZHGDQi_9MItFaontruG52FMf&export=download"
+        },
+        {
+          title: "Heart model",
+          type: "video",
+          file: "https://drive.google.com/file/d/1Am3LWPZfiI_B6_UUjsoCbcA1hi7oUO8y/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1Am3LWPZfiI_B6_UUjsoCbcA1hi7oUO8y&export=download"
+        },
+        {
+          title: "Heart specimen (1)",
+          type: "video",
+          file: "https://drive.google.com/file/d/1yTy1JD1I6hSDRYsmm9QkyXEzQrNn6bWX/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1yTy1JD1I6hSDRYsmm9QkyXEzQrNn6bWX&export=download"
+        },
+        {
+          title: "Heart specimen (2)",
+          type: "video",
+          file: "https://drive.google.com/file/d/1Fb7JHhV-0SFOP7BUNwMhfsF2BTs3DvPD/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1Fb7JHhV-0SFOP7BUNwMhfsF2BTs3DvPD&export=download"
+        },
+        {
+          title: "Lungs model",
+          type: "video",
+          file: "https://drive.google.com/file/d/18rQF48FZ3B33R7UimnBBYARfC_l9NBzh/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=18rQF48FZ3B33R7UimnBBYARfC_l9NBzh&export=download"
+        },
+        {
+          title: "Lungs specimen (1)",
+          type: "video",
+          file: "https://drive.google.com/file/d/1TjjOVEcsltS3O3yhbKW_FGfVy7Nn9Cf3/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1TjjOVEcsltS3O3yhbKW_FGfVy7Nn9Cf3&export=download"
+        },
+        {
+          title: "Lungs specimen (2)",
+          type: "video",
+          file: "https://drive.google.com/file/d/1zt7jxCVVEeZ-PN-ZIalOmXOShssS3kpI/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1zt7jxCVVEeZ-PN-ZIalOmXOShssS3kpI&export=download"
+        },
+        {
+          title: "Thorax model",
+          type: "video",
+          file: "https://drive.google.com/file/d/1FGsOBB4fXDKEgzQLXD1QKFk_3sciwWtl/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1FGsOBB4fXDKEgzQLXD1QKFk_3sciwWtl&export=download"
         },
         {
           title: "Important graphs/figures for OSPE:",
