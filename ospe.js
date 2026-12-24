@@ -117,7 +117,17 @@ const OSPE_DATA = {
           download: "https://drive.google.com/uc?id=1OutJZ-xwLgJuL1ga74G12OUNPNp63PBj&export=download"
         },
         {
-          title: "Important Graphs/Figures for OSPE",
+          title: "Block C Histo Slides",
+          file: "https://drive.google.com/file/d/1TYK5KKstNHPJmOzhRMm-iZWRB9cqJ3ut/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1TYK5KKstNHPJmOzhRMm-iZWRB9cqJ3ut&export=download"
+        },
+        {
+          title: "Models and X Rays for Block C",
+          file: "https://drive.google.com/file/d/1rsykzx92EqAooa-pjJq0ahpjLHAZAI3v/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1rsykzx92EqAooa-pjJq0ahpjLHAZAI3v&export=download"
+        },
+        {
+          title: "Important graphs/figures for OSPE:",
           type: "note",
           lines: [
             "Fig:14-12",
