@@ -86,6 +86,33 @@
     font-weight: 600;
     white-space: nowrap;
   }
+  .copy-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: none;
+    border-radius: 12px;
+    padding: 14px 22px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 52px;
+  }
+  .copy-btn:active, .copy-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .copy-all-row { margin: 14px 0 4px; }
+  .copy-all-row .copy-btn { width: 100%; font-size: 1.15rem; }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-head h3 { margin: 0; padding: 0; border-bottom: none; }
   .coming-soon {
     background: var(--surface);
     border: 1px dashed var(--border);
@@ -180,8 +207,78 @@
     app.innerHTML = html;
   }
 
-  function questionSection(title, questions) {
-    var html = '<section class="questions"><h3>' + esc(title) + "</h3>";
+  var CATEGORIES = [
+    { key: "internal", title: "Internal Viva Questions", copyLabel: "Copy Internal Questions" },
+    { key: "external", title: "External Viva Questions", copyLabel: "Copy External Questions" },
+    { key: "notConfirmed", title: "Not Confirmed (Internal / External)", copyLabel: "Copy Not Confirmed Questions" }
+  ];
+
+  function questionPlainText(q) {
+    if (typeof q === "object" && q !== null) {
+      return q.q + (q.examiner ? " (" + q.examiner + ")" : "");
+    }
+    return String(q);
+  }
+
+  function sectionPlainText(block, subject, category) {
+    var questions = subject[category.key] || [];
+    var lines = [block.name + " - " + subject.name + " - " + category.title];
+    questions.forEach(function (q, i) {
+      lines.push((i + 1) + ". " + questionPlainText(q));
+    });
+    return lines.join("\n");
+  }
+
+  function allPlainText(block, subject) {
+    var parts = [block.name + " - " + subject.name + " - All Viva Questions"];
+    CATEGORIES.forEach(function (category) {
+      if ((subject[category.key] || []).length) {
+        parts.push(sectionPlainText(block, subject, category));
+      }
+    });
+    return parts.join("\n\n");
+  }
+
+  function copyPlainText(text, button) {
+    var original = button.textContent;
+    function done(ok) {
+      button.textContent = ok ? "Copied!" : "Copy failed";
+      setTimeout(function () { button.textContent = original; }, 2000);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { done(true); },
+        function () { fallback(); }
+      );
+    } else {
+      fallback();
+    }
+  }
+
+  function questionSection(category, questions) {
+    var html = '<section class="questions"><div class="section-head"><h3>' +
+      esc(category.title) + "</h3>";
+    if (questions.length) {
+      html += '<button type="button" class="copy-btn" data-copy="' + category.key + '">' +
+        esc(category.copyLabel) + "</button>";
+    }
+    html += "</div>";
     if (!questions.length) {
       html += '<div class="coming-soon">Questions coming soon.</div>';
     } else {
@@ -201,16 +298,36 @@
   }
 
   function renderSubject(block, subject) {
+    var total = countQuestions(subject);
     app.innerHTML =
       '<nav class="crumbs"><a href="#/">Home</a> <span>&rsaquo;</span> ' +
       '<a href="#/' + block.id + '">' + esc(block.name) + '</a> ' +
       '<span>&rsaquo; ' + esc(subject.name) + '</span></nav>' +
       '<h2>' + esc(subject.name) + " &mdash; " + esc(block.name) + "</h2>" +
-      questionSection("Internal Viva Questions", subject.internal) +
-      questionSection("External Viva Questions", subject.external) +
+      (total
+        ? '<div class="copy-all-row"><button type="button" class="copy-btn" data-copy="all">' +
+          "Copy All Questions (" + total + ")</button></div>"
+        : "") +
+      questionSection(CATEGORIES[0], subject.internal) +
+      questionSection(CATEGORIES[1], subject.external) +
       (subject.notConfirmed && subject.notConfirmed.length
-        ? questionSection("Not Confirmed (Internal / External)", subject.notConfirmed)
+        ? questionSection(CATEGORIES[2], subject.notConfirmed)
         : "");
+
+    var buttons = app.querySelectorAll("[data-copy]");
+    Array.prototype.forEach.call(buttons, function (button) {
+      button.addEventListener("click", function () {
+        var key = button.getAttribute("data-copy");
+        var text;
+        if (key === "all") {
+          text = allPlainText(block, subject);
+        } else {
+          var category = CATEGORIES.filter(function (c) { return c.key === key; })[0];
+          text = sectionPlainText(block, subject, category);
+        }
+        copyPlainText(text, button);
+      });
+    });
   }
 
   function route() {
