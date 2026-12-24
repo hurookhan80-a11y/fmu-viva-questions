@@ -10,7 +10,11 @@
 //              (Google Drive view link for hosted PDFs).
 //   download — optional Download link (Google Drive direct-download link).
 //              If omitted, the file link is used for both buttons.
-// Every entry gets an Open button (view in browser) and a Download button.
+// Every PDF entry gets an Open button (view in browser) and a Download button.
+//
+// A text note is one entry: { title: "...", type: "note", lines: ["...", ...] }
+//   lines    — written exactly as given, never reworded; shown on the page
+//              with a Copy button that copies the title and every line.
 //
 // Empty lists show "No PDFs yet" on the website.
 
@@ -111,6 +115,37 @@ const OSPE_DATA = {
           title: "Physio Apparatus",
           file: "https://drive.google.com/file/d/1OutJZ-xwLgJuL1ga74G12OUNPNp63PBj/view?usp=drivesdk",
           download: "https://drive.google.com/uc?id=1OutJZ-xwLgJuL1ga74G12OUNPNp63PBj&export=download"
+        },
+        {
+          title: "Important Graphs/Figures for OSPE",
+          type: "note",
+          lines: [
+            "Fig:14-12",
+            "Fig:14-13",
+            "Fig:15-1",
+            "Fig:15-2",
+            "Fig:15-4(vvimp)",
+            "Fig:15-7(do both auscultatory & palpatory method from practical notebook)",
+            "Fig:16-1",
+            "Fig:17-4",
+            "Fig:19-4(mainly description)",
+            "Fig:19-6",
+            "Fig:19-10",
+            "Fig:20-4",
+            "Fig:20-5",
+            "Fig:20-8",
+            "Fig:20-9",
+            "Fig:20-10(description imp)",
+            "Fig:20-12",
+            "Fig:20-13",
+            "Fig:20-14",
+            "Fig:20-16",
+            "Fig:20-17",
+            "Fig:22-8",
+            "Fig:23-2(vvimp)",
+            "Fig:23-3(vvimp)",
+            "Fig:24-6"
+          ]
         }
       ]
     }

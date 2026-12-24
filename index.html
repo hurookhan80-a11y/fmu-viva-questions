@@ -162,6 +162,8 @@
   }
   .pdf-btn.secondary { background: transparent; color: var(--accent); }
   .pdf-btn:active, .pdf-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .note-lines { margin: 12px 0 0; padding-left: 1.4em; }
+  .note-lines li { margin-bottom: 4px; overflow-wrap: anywhere; }
   footer {
     margin-top: 44px;
     padding-top: 18px;
@@ -216,14 +218,41 @@
     return n + (n === 1 ? " question" : " questions");
   }
 
+  function isNote(entry) {
+    return entry.type === "note";
+  }
+
+  function blockPdfCount(block) {
+    return block.pdfs.filter(function (e) { return !isNote(e); }).length;
+  }
+
+  function blockNoteCount(block) {
+    return block.pdfs.filter(isNote).length;
+  }
+
   function ospePdfCount() {
     if (typeof OSPE_DATA === "undefined") return 0;
-    return OSPE_DATA.blocks.reduce(function (sum, b) { return sum + b.pdfs.length; }, 0);
+    return OSPE_DATA.blocks.reduce(function (sum, b) { return sum + blockPdfCount(b); }, 0);
+  }
+
+  function ospeNoteCount() {
+    if (typeof OSPE_DATA === "undefined") return 0;
+    return OSPE_DATA.blocks.reduce(function (sum, b) { return sum + blockNoteCount(b); }, 0);
   }
 
   function pdfCountLabel(n) {
     if (n === 0) return "No PDFs yet";
     return n + (n === 1 ? " PDF" : " PDFs");
+  }
+
+  function ospeEntryLabel(block) {
+    var pdfs = blockPdfCount(block);
+    var notes = blockNoteCount(block);
+    var label = pdfCountLabel(pdfs);
+    if (notes) {
+      label += " + " + notes + (notes === 1 ? " note" : " notes");
+    }
+    return label;
   }
 
   function renderHome() {
@@ -237,12 +266,16 @@
     });
     html += "</div>" +
       '<h2>OSPE Material</h2>' +
-      '<p class="hint">OSPE PDFs by block. Open in browser or download.</p>' +
+      '<p class="hint">OSPE material by block. Open PDFs in browser or download.</p>' +
       '<div class="cards">' +
       '<a class="card" href="#/ospe">' +
       '<span class="title">OSPE</span>' +
       '<span class="sub">Block A &middot; Block B &middot; Block C &mdash; ' +
-      pdfCountLabel(ospePdfCount()) + '</span></a></div>';
+      pdfCountLabel(ospePdfCount()) +
+      (ospeNoteCount()
+        ? " + " + ospeNoteCount() + (ospeNoteCount() === 1 ? " note" : " notes")
+        : "") +
+      '</span></a></div>';
     app.innerHTML = html;
   }
 
@@ -403,12 +436,54 @@
       "</div></div>";
   }
 
+  function notePlainText(note) {
+    return [note.title].concat(note.lines).join("\n");
+  }
+
+  function noteItemHtml(block, note, showBlock) {
+    var html = '<div class="pdf-item">' +
+      '<span class="pdf-title">' + esc(note.title) + '</span>' +
+      (showBlock ? '<span class="pdf-block">' + esc(block.name) + '</span>' : "") +
+      '<ul class="note-lines">';
+    note.lines.forEach(function (line) {
+      html += "<li>" + esc(line) + "</li>";
+    });
+    html += '</ul><div class="pdf-actions">' +
+      '<button type="button" class="copy-btn" data-copy-note="' + esc(block.id) +
+      '" data-note-title="' + esc(note.title) + '">Copy Note</button>' +
+      "</div></div>";
+    return html;
+  }
+
+  function ospeItemHtml(block, entry, showBlock) {
+    return isNote(entry)
+      ? noteItemHtml(block, entry, showBlock)
+      : pdfItemHtml(block, entry, showBlock);
+  }
+
+  app.addEventListener("click", function (event) {
+    var button = event.target;
+    while (button && button !== app &&
+        !(button.getAttribute && button.getAttribute("data-copy-note"))) {
+      button = button.parentNode;
+    }
+    if (!button || button === app) return;
+    var block = OSPE_DATA.blocks.filter(function (b) {
+      return b.id === button.getAttribute("data-copy-note");
+    })[0];
+    if (!block) return;
+    var note = block.pdfs.filter(function (e) {
+      return isNote(e) && e.title === button.getAttribute("data-note-title");
+    })[0];
+    if (note) copyPlainText(notePlainText(note), button);
+  });
+
   function ospeBlockCardsHtml() {
     var html = '<div class="cards">';
     OSPE_DATA.blocks.forEach(function (block) {
       html += '<a class="card" href="#/ospe/' + block.id + '">' +
         '<span class="title">' + esc(block.name) + '</span>' +
-        '<span class="sub">OSPE PDFs &mdash; ' + pdfCountLabel(block.pdfs.length) +
+        '<span class="sub">OSPE material &mdash; ' + ospeEntryLabel(block) +
         '</span></a>';
     });
     return html + "</div>";
@@ -418,10 +493,10 @@
     app.innerHTML =
       '<nav class="crumbs"><a href="#/">Home</a> <span>&rsaquo; OSPE</span></nav>' +
       '<h2>OSPE Material</h2>' +
-      '<p class="hint">Choose your block, or search all OSPE PDFs by title.</p>' +
+      '<p class="hint">Choose your block, or search all OSPE material by title.</p>' +
       '<div class="search-box">' +
-      '<input type="search" id="ospe-search" placeholder="Search OSPE PDFs..." ' +
-      'aria-label="Search OSPE PDFs"></div>' +
+      '<input type="search" id="ospe-search" placeholder="Search OSPE material..." ' +
+      'aria-label="Search OSPE material"></div>' +
       '<div id="ospe-results">' + ospeBlockCardsHtml() + "</div>";
 
     var input = document.getElementById("ospe-search");
@@ -434,19 +509,21 @@
       }
       var matches = [];
       OSPE_DATA.blocks.forEach(function (block) {
-        block.pdfs.forEach(function (pdf) {
-          if (pdf.title.toLowerCase().indexOf(query) !== -1) {
-            matches.push({ block: block, pdf: pdf });
+        block.pdfs.forEach(function (entry) {
+          var haystack = entry.title.toLowerCase() +
+            (isNote(entry) ? "\n" + entry.lines.join("\n").toLowerCase() : "");
+          if (haystack.indexOf(query) !== -1) {
+            matches.push({ block: block, entry: entry });
           }
         });
       });
       if (!matches.length) {
-        results.innerHTML = '<div class="coming-soon">No PDFs found for &ldquo;' +
+        results.innerHTML = '<div class="coming-soon">No material found for &ldquo;' +
           esc(input.value.trim()) + '&rdquo;.</div>';
         return;
       }
       var html = '<div class="pdf-list">';
-      matches.forEach(function (m) { html += pdfItemHtml(m.block, m.pdf, true); });
+      matches.forEach(function (m) { html += ospeItemHtml(m.block, m.entry, true); });
       results.innerHTML = html + "</div>";
     });
   }
@@ -456,13 +533,13 @@
       '<nav class="crumbs"><a href="#/">Home</a> <span>&rsaquo;</span> ' +
       '<a href="#/ospe">OSPE</a> <span>&rsaquo; ' + esc(block.name) + '</span></nav>' +
       '<h2>OSPE &mdash; ' + esc(block.name) + '</h2>' +
-      '<p class="hint">' + pdfCountLabel(block.pdfs.length) +
-      '. Open in browser or download.</p>';
+      '<p class="hint">' + ospeEntryLabel(block) +
+      '. Open PDFs in browser or download; notes can be copied.</p>';
     if (!block.pdfs.length) {
       html += '<div class="coming-soon">No PDFs yet.</div>';
     } else {
       html += '<div class="pdf-list">';
-      block.pdfs.forEach(function (pdf) { html += pdfItemHtml(block, pdf, false); });
+      block.pdfs.forEach(function (entry) { html += ospeItemHtml(block, entry, false); });
       html += "</div>";
     }
     app.innerHTML = html;
