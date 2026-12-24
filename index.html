@@ -290,7 +290,11 @@
     html += "</div>" +
       '<h2>OSPE Material</h2>' +
       '<p class="hint">OSPE material by block. Open PDFs, play videos, or download.</p>' +
-      '<div class="cards">' +
+      '<div class="search-box">' +
+      '<input type="search" id="home-search" placeholder="Search OSPE material..." ' +
+      'aria-label="Search OSPE material"></div>' +
+      '<div id="home-results"></div>' +
+      '<div class="cards" id="home-ospe-card">' +
       '<a class="card" href="#/ospe">' +
       '<span class="title">OSPE</span>' +
       '<span class="sub">Block A &middot; Block B &middot; Block C &mdash; ' +
@@ -304,24 +308,19 @@
   }
 
   function renderHome() {
-    app.innerHTML =
-      '<div class="search-box">' +
-      '<input type="search" id="home-search" placeholder="Search OSPE material..." ' +
-      'aria-label="Search OSPE material"></div>' +
-      '<div id="home-results"></div>' +
-      '<div id="home-content">' + homeCardsHtml() + "</div>";
+    app.innerHTML = '<div id="home-content">' + homeCardsHtml() + "</div>";
 
     var input = document.getElementById("home-search");
     var results = document.getElementById("home-results");
-    var content = document.getElementById("home-content");
+    var ospeCard = document.getElementById("home-ospe-card");
     input.addEventListener("input", function () {
       var query = input.value.trim().toLowerCase();
       if (!query) {
         results.innerHTML = "";
-        content.style.display = "";
+        ospeCard.style.display = "";
         return;
       }
-      content.style.display = "none";
+      ospeCard.style.display = "none";
       results.innerHTML = ospeSearchResultsHtml(query, input.value.trim());
     });
   }
