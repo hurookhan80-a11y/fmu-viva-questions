@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FMU Viva Questions</title>
-<meta name="description" content="FMU viva questions by block and subject — Anatomy, Biochemistry and Physiology, internal and external viva questions.">
+<meta name="description" content="FMU viva questions by block and subject — Anatomy, Biochemistry and Physiology, internal and external viva questions — plus OSPE material PDFs by block.">
 <style>
   :root {
     --bg: #f7f5f0;
@@ -122,6 +122,46 @@
     color: var(--muted);
     font-size: 1.1rem;
   }
+  .search-box { margin: 16px 0 6px; }
+  .search-box input {
+    width: 100%;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 1.05rem;
+    font-family: inherit;
+    min-height: 52px;
+  }
+  .search-box input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .pdf-list { display: grid; gap: 14px; margin-top: 16px; }
+  .pdf-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--gold);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .pdf-item .pdf-title { font-size: 1.2rem; font-weight: 700; display: block; }
+  .pdf-item .pdf-block { color: var(--muted); font-size: 1rem; display: block; margin-top: 2px; }
+  .pdf-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .pdf-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: inherit;
+    text-decoration: none;
+    min-height: 52px;
+    line-height: 1.4;
+  }
+  .pdf-btn.secondary { background: transparent; color: var(--accent); }
+  .pdf-btn:active, .pdf-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   footer {
     margin-top: 44px;
     padding-top: 18px;
@@ -137,7 +177,7 @@
 <div class="wrap">
   <header>
     <h1>FMU Viva Questions</h1>
-    <p class="tagline">Block-wise viva questions for FMU students</p>
+    <p class="tagline">Block-wise viva questions and OSPE material for FMU students</p>
   </header>
 
   <main id="app" aria-live="polite"></main>
@@ -149,6 +189,7 @@
 </div>
 
 <script src="questions.js"></script>
+<script src="ospe.js"></script>
 <script>
 (function () {
   var app = document.getElementById("app");
@@ -175,16 +216,33 @@
     return n + (n === 1 ? " question" : " questions");
   }
 
+  function ospePdfCount() {
+    if (typeof OSPE_DATA === "undefined") return 0;
+    return OSPE_DATA.blocks.reduce(function (sum, b) { return sum + b.pdfs.length; }, 0);
+  }
+
+  function pdfCountLabel(n) {
+    if (n === 0) return "No PDFs yet";
+    return n + (n === 1 ? " PDF" : " PDFs");
+  }
+
   function renderHome() {
-    var html = '<h2>Choose your block</h2>' +
-      '<p class="hint">Tap a block to see its subjects.</p><div class="cards">';
+    var html = '<h2>Viva Questions</h2>' +
+      '<p class="hint">Choose your block, then your subject.</p><div class="cards">';
     VIVA_DATA.blocks.forEach(function (block) {
       html += '<a class="card" href="#/' + block.id + '">' +
         '<span class="title">' + esc(block.name) + '</span>' +
         '<span class="sub">Anatomy &middot; Biochemistry &middot; Physiology &mdash; ' +
         countLabel(blockCount(block)) + '</span></a>';
     });
-    html += "</div>";
+    html += "</div>" +
+      '<h2>OSPE Material</h2>' +
+      '<p class="hint">OSPE PDFs by block. Open in browser or download.</p>' +
+      '<div class="cards">' +
+      '<a class="card" href="#/ospe">' +
+      '<span class="title">OSPE</span>' +
+      '<span class="sub">Block A &middot; Block B &middot; Block C &mdash; ' +
+      pdfCountLabel(ospePdfCount()) + '</span></a></div>';
     app.innerHTML = html;
   }
 
@@ -330,9 +388,97 @@
     });
   }
 
+  function pdfItemHtml(block, pdf, showBlock) {
+    var href = esc(pdf.file);
+    var isExternal = /^https?:\/\//i.test(pdf.file);
+    return '<div class="pdf-item">' +
+      '<span class="pdf-title">' + esc(pdf.title) + '</span>' +
+      (showBlock ? '<span class="pdf-block">' + esc(block.name) + '</span>' : "") +
+      '<div class="pdf-actions">' +
+      '<a class="pdf-btn" href="' + href + '" target="_blank" rel="noopener">Open PDF</a>' +
+      '<a class="pdf-btn secondary" href="' + href + '"' +
+      (isExternal ? ' target="_blank" rel="noopener"' : " download") +
+      '>Download</a>' +
+      "</div></div>";
+  }
+
+  function ospeBlockCardsHtml() {
+    var html = '<div class="cards">';
+    OSPE_DATA.blocks.forEach(function (block) {
+      html += '<a class="card" href="#/ospe/' + block.id + '">' +
+        '<span class="title">' + esc(block.name) + '</span>' +
+        '<span class="sub">OSPE PDFs &mdash; ' + pdfCountLabel(block.pdfs.length) +
+        '</span></a>';
+    });
+    return html + "</div>";
+  }
+
+  function renderOspe() {
+    app.innerHTML =
+      '<nav class="crumbs"><a href="#/">Home</a> <span>&rsaquo; OSPE</span></nav>' +
+      '<h2>OSPE Material</h2>' +
+      '<p class="hint">Choose your block, or search all OSPE PDFs by title.</p>' +
+      '<div class="search-box">' +
+      '<input type="search" id="ospe-search" placeholder="Search OSPE PDFs..." ' +
+      'aria-label="Search OSPE PDFs"></div>' +
+      '<div id="ospe-results">' + ospeBlockCardsHtml() + "</div>";
+
+    var input = document.getElementById("ospe-search");
+    var results = document.getElementById("ospe-results");
+    input.addEventListener("input", function () {
+      var query = input.value.trim().toLowerCase();
+      if (!query) {
+        results.innerHTML = ospeBlockCardsHtml();
+        return;
+      }
+      var matches = [];
+      OSPE_DATA.blocks.forEach(function (block) {
+        block.pdfs.forEach(function (pdf) {
+          if (pdf.title.toLowerCase().indexOf(query) !== -1) {
+            matches.push({ block: block, pdf: pdf });
+          }
+        });
+      });
+      if (!matches.length) {
+        results.innerHTML = '<div class="coming-soon">No PDFs found for &ldquo;' +
+          esc(input.value.trim()) + '&rdquo;.</div>';
+        return;
+      }
+      var html = '<div class="pdf-list">';
+      matches.forEach(function (m) { html += pdfItemHtml(m.block, m.pdf, true); });
+      results.innerHTML = html + "</div>";
+    });
+  }
+
+  function renderOspeBlock(block) {
+    var html =
+      '<nav class="crumbs"><a href="#/">Home</a> <span>&rsaquo;</span> ' +
+      '<a href="#/ospe">OSPE</a> <span>&rsaquo; ' + esc(block.name) + '</span></nav>' +
+      '<h2>OSPE &mdash; ' + esc(block.name) + '</h2>' +
+      '<p class="hint">' + pdfCountLabel(block.pdfs.length) +
+      '. Open in browser or download.</p>';
+    if (!block.pdfs.length) {
+      html += '<div class="coming-soon">No PDFs yet.</div>';
+    } else {
+      html += '<div class="pdf-list">';
+      block.pdfs.forEach(function (pdf) { html += pdfItemHtml(block, pdf, false); });
+      html += "</div>";
+    }
+    app.innerHTML = html;
+  }
+
   function route() {
     var parts = window.location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
     if (!parts.length) { renderHome(); return; }
+    if (parts[0] === "ospe") {
+      if (typeof OSPE_DATA === "undefined") { renderHome(); return; }
+      if (parts.length === 1) { renderOspe(); window.scrollTo(0, 0); return; }
+      var ospeBlock = OSPE_DATA.blocks.filter(function (b) { return b.id === parts[1]; })[0];
+      if (!ospeBlock) { renderOspe(); return; }
+      renderOspeBlock(ospeBlock);
+      window.scrollTo(0, 0);
+      return;
+    }
     var block = findBlock(parts[0]);
     if (!block) { renderHome(); return; }
     if (parts.length === 1) { renderBlock(block); return; }
