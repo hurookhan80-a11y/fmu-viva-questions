@@ -75,6 +75,26 @@ const OSPE_DATA = {
           title: "Physio Apparatus",
           file: "https://drive.google.com/file/d/1OutJZ-xwLgJuL1ga74G12OUNPNp63PBj/view?usp=drivesdk",
           download: "https://drive.google.com/uc?id=1OutJZ-xwLgJuL1ga74G12OUNPNp63PBj&export=download"
+        },
+        {
+          title: "Block B Embryo OSPE",
+          file: "https://drive.google.com/file/d/1QaWsmfwfyym-ZzlXqW_r2rQ7mptridaJ/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1QaWsmfwfyym-ZzlXqW_r2rQ7mptridaJ&export=download"
+        },
+        {
+          title: "Flash Cards Block B OSPE",
+          file: "https://drive.google.com/file/d/1IZDJCKbIYXnREjjl_rSvIU3TbYEKO_R0/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1IZDJCKbIYXnREjjl_rSvIU3TbYEKO_R0&export=download"
+        },
+        {
+          title: "Block B Histo Slides",
+          file: "https://drive.google.com/file/d/1VNO2E5_T0KtN7Z8YM-iNEpsD32Z5efsL/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1VNO2E5_T0KtN7Z8YM-iNEpsD32Z5efsL&export=download"
+        },
+        {
+          title: "Histo Block B Slides 2",
+          file: "https://drive.google.com/file/d/17_E8pA2KWQomXMghVRsozMJnGsP4eCSV/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=17_E8pA2KWQomXMghVRsozMJnGsP4eCSV&export=download"
         }
       ]
     },
