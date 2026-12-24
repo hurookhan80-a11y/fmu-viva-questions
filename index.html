@@ -278,7 +278,7 @@
     return label;
   }
 
-  function renderHome() {
+  function homeCardsHtml() {
     var html = '<h2>Viva Questions</h2>' +
       '<p class="hint">Choose your block, then your subject.</p><div class="cards">';
     VIVA_DATA.blocks.forEach(function (block) {
@@ -300,7 +300,30 @@
         ? " + " + ospeNoteCount() + (ospeNoteCount() === 1 ? " note" : " notes")
         : "") +
       '</span></a></div>';
-    app.innerHTML = html;
+    return html;
+  }
+
+  function renderHome() {
+    app.innerHTML =
+      '<div class="search-box">' +
+      '<input type="search" id="home-search" placeholder="Search OSPE material..." ' +
+      'aria-label="Search OSPE material"></div>' +
+      '<div id="home-results"></div>' +
+      '<div id="home-content">' + homeCardsHtml() + "</div>";
+
+    var input = document.getElementById("home-search");
+    var results = document.getElementById("home-results");
+    var content = document.getElementById("home-content");
+    input.addEventListener("input", function () {
+      var query = input.value.trim().toLowerCase();
+      if (!query) {
+        results.innerHTML = "";
+        content.style.display = "";
+        return;
+      }
+      content.style.display = "none";
+      results.innerHTML = ospeSearchResultsHtml(query, input.value.trim());
+    });
   }
 
   function findBlock(id) {
@@ -451,7 +474,7 @@
     var isExternal = /^https?:\/\//i.test(pdf.download || pdf.file);
     return '<div class="pdf-item">' +
       '<span class="pdf-title">' + esc(pdf.title) + '</span>' +
-      (showBlock ? '<span class="pdf-block">' + esc(block.name) + '</span>' : "") +
+      (showBlock ? '<span class="pdf-block">' + esc(block.name) + ' &middot; PDF</span>' : "") +
       '<div class="pdf-actions">' +
       '<a class="pdf-btn" href="' + href + '" target="_blank" rel="noopener">Open PDF</a>' +
       '<a class="pdf-btn secondary" href="' + downloadHref + '"' +
@@ -466,7 +489,7 @@
     var isExternal = /^https?:\/\//i.test(video.download || video.file);
     return '<div class="pdf-item">' +
       '<span class="pdf-title">' + esc(video.title) + '</span>' +
-      (showBlock ? '<span class="pdf-block">' + esc(block.name) + '</span>' : "") +
+      (showBlock ? '<span class="pdf-block">' + esc(block.name) + ' &middot; Video</span>' : "") +
       '<div class="pdf-actions">' +
       '<a class="pdf-btn" href="' + href + '" target="_blank" rel="noopener">Play Video</a>' +
       '<a class="pdf-btn secondary" href="' + downloadHref + '"' +
@@ -482,7 +505,7 @@
   function noteItemHtml(block, note, showBlock) {
     var html = '<div class="pdf-item">' +
       '<span class="pdf-title">' + esc(note.title) + '</span>' +
-      (showBlock ? '<span class="pdf-block">' + esc(block.name) + '</span>' : "") +
+      (showBlock ? '<span class="pdf-block">' + esc(block.name) + ' &middot; Note</span>' : "") +
       '<ul class="note-lines">';
     note.lines.forEach(function (line) {
       html += "<li>" + esc(line) + "</li>";
@@ -528,6 +551,30 @@
     return html + "</div>";
   }
 
+  function ospeSearchResultsHtml(query, rawQuery) {
+    if (typeof OSPE_DATA === "undefined") {
+      return '<div class="coming-soon">No material found for &ldquo;' +
+        esc(rawQuery) + '&rdquo;.</div>';
+    }
+    var matches = [];
+    OSPE_DATA.blocks.forEach(function (block) {
+      block.pdfs.forEach(function (entry) {
+        var haystack = entry.title.toLowerCase() +
+          (isNote(entry) ? "\n" + entry.lines.join("\n").toLowerCase() : "");
+        if (haystack.indexOf(query) !== -1) {
+          matches.push({ block: block, entry: entry });
+        }
+      });
+    });
+    if (!matches.length) {
+      return '<div class="coming-soon">No material found for &ldquo;' +
+        esc(rawQuery) + '&rdquo;.</div>';
+    }
+    var html = '<div class="pdf-list">';
+    matches.forEach(function (m) { html += ospeItemHtml(m.block, m.entry, true); });
+    return html + "</div>";
+  }
+
   function renderOspe() {
     app.innerHTML =
       '<nav class="crumbs"><a href="#/">Home</a> <span>&rsaquo; OSPE</span></nav>' +
@@ -546,24 +593,7 @@
         results.innerHTML = ospeBlockCardsHtml();
         return;
       }
-      var matches = [];
-      OSPE_DATA.blocks.forEach(function (block) {
-        block.pdfs.forEach(function (entry) {
-          var haystack = entry.title.toLowerCase() +
-            (isNote(entry) ? "\n" + entry.lines.join("\n").toLowerCase() : "");
-          if (haystack.indexOf(query) !== -1) {
-            matches.push({ block: block, entry: entry });
-          }
-        });
-      });
-      if (!matches.length) {
-        results.innerHTML = '<div class="coming-soon">No material found for &ldquo;' +
-          esc(input.value.trim()) + '&rdquo;.</div>';
-        return;
-      }
-      var html = '<div class="pdf-list">';
-      matches.forEach(function (m) { html += ospeItemHtml(m.block, m.entry, true); });
-      results.innerHTML = html + "</div>";
+      results.innerHTML = ospeSearchResultsHtml(query, input.value.trim());
     });
   }
 
