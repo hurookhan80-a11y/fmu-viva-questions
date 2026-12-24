@@ -63,6 +63,11 @@ const OSPE_DATA = {
           title: "Physio Apparatus",
           file: "https://drive.google.com/file/d/1OutJZ-xwLgJuL1ga74G12OUNPNp63PBj/view?usp=drivesdk",
           download: "https://drive.google.com/uc?id=1OutJZ-xwLgJuL1ga74G12OUNPNp63PBj&export=download"
+        },
+        {
+          title: "Physio OSPE Material 1st Yr MBBS",
+          file: "https://drive.google.com/file/d/1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2&export=download"
         }
       ]
     },
@@ -104,6 +109,11 @@ const OSPE_DATA = {
           title: "Histo Block B Slides 2",
           file: "https://drive.google.com/file/d/17_E8pA2KWQomXMghVRsozMJnGsP4eCSV/view?usp=drivesdk",
           download: "https://drive.google.com/uc?id=17_E8pA2KWQomXMghVRsozMJnGsP4eCSV&export=download"
+        },
+        {
+          title: "Physio OSPE Material 1st Yr MBBS",
+          file: "https://drive.google.com/file/d/1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2&export=download"
         }
       ]
     },
@@ -135,6 +145,11 @@ const OSPE_DATA = {
           title: "Block C Flash Cards",
           file: "https://drive.google.com/file/d/1N8U55to-jrmoXlgwpAHTlOH0rrFkpJ-2/view?usp=drivesdk",
           download: "https://drive.google.com/uc?id=1N8U55to-jrmoXlgwpAHTlOH0rrFkpJ-2&export=download"
+        },
+        {
+          title: "Physio OSPE Material 1st Yr MBBS",
+          file: "https://drive.google.com/file/d/1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2&export=download"
         },
         {
           title: "Important graphs/figures for OSPE:",
