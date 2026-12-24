@@ -390,13 +390,14 @@
 
   function pdfItemHtml(block, pdf, showBlock) {
     var href = esc(pdf.file);
-    var isExternal = /^https?:\/\//i.test(pdf.file);
+    var downloadHref = esc(pdf.download || pdf.file);
+    var isExternal = /^https?:\/\//i.test(pdf.download || pdf.file);
     return '<div class="pdf-item">' +
       '<span class="pdf-title">' + esc(pdf.title) + '</span>' +
       (showBlock ? '<span class="pdf-block">' + esc(block.name) + '</span>' : "") +
       '<div class="pdf-actions">' +
       '<a class="pdf-btn" href="' + href + '" target="_blank" rel="noopener">Open PDF</a>' +
-      '<a class="pdf-btn secondary" href="' + href + '"' +
+      '<a class="pdf-btn secondary" href="' + downloadHref + '"' +
       (isExternal ? ' target="_blank" rel="noopener"' : " download") +
       '>Download</a>' +
       "</div></div>";
