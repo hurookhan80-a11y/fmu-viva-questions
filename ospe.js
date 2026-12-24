@@ -54,6 +54,11 @@ const OSPE_DATA = {
           title: "Histo Slides",
           file: "https://drive.google.com/file/d/1I2GbWiOLc45w6cK8v8P1kSDzxRHSzwnY/view?usp=drivesdk",
           download: "https://drive.google.com/uc?id=1I2GbWiOLc45w6cK8v8P1kSDzxRHSzwnY&export=download"
+        },
+        {
+          title: "Physio Apparatus",
+          file: "https://drive.google.com/file/d/1OutJZ-xwLgJuL1ga74G12OUNPNp63PBj/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1OutJZ-xwLgJuL1ga74G12OUNPNp63PBj&export=download"
         }
       ]
     },
@@ -65,6 +70,11 @@ const OSPE_DATA = {
           title: "Histo Handmade Diagrams with Identification Points",
           file: "https://drive.google.com/file/d/1oP8jQi95nzyV9XkrbVEKT3G3uVGwJi-V/view?usp=drivesdk",
           download: "https://drive.google.com/uc?id=1oP8jQi95nzyV9XkrbVEKT3G3uVGwJi-V&export=download"
+        },
+        {
+          title: "Physio Apparatus",
+          file: "https://drive.google.com/file/d/1OutJZ-xwLgJuL1ga74G12OUNPNp63PBj/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1OutJZ-xwLgJuL1ga74G12OUNPNp63PBj&export=download"
         }
       ]
     },
@@ -76,6 +86,11 @@ const OSPE_DATA = {
           title: "Histo Handmade Diagrams with Identification Points",
           file: "https://drive.google.com/file/d/1oP8jQi95nzyV9XkrbVEKT3G3uVGwJi-V/view?usp=drivesdk",
           download: "https://drive.google.com/uc?id=1oP8jQi95nzyV9XkrbVEKT3G3uVGwJi-V&export=download"
+        },
+        {
+          title: "Physio Apparatus",
+          file: "https://drive.google.com/file/d/1OutJZ-xwLgJuL1ga74G12OUNPNp63PBj/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1OutJZ-xwLgJuL1ga74G12OUNPNp63PBj&export=download"
         }
       ]
     }
