@@ -127,6 +127,11 @@ const OSPE_DATA = {
           download: "https://drive.google.com/uc?id=1rsykzx92EqAooa-pjJq0ahpjLHAZAI3v&export=download"
         },
         {
+          title: "Block C Flash Cards",
+          file: "https://drive.google.com/file/d/1N8U55to-jrmoXlgwpAHTlOH0rrFkpJ-2/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1N8U55to-jrmoXlgwpAHTlOH0rrFkpJ-2&export=download"
+        },
+        {
           title: "Important graphs/figures for OSPE:",
           type: "note",
           lines: [
