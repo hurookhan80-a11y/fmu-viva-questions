@@ -140,6 +140,11 @@ const OSPE_DATA = {
           download: "https://drive.google.com/uc?id=1j7E9FFQmEoFdGn52PdSKB3_3Qa4TLJGC&export=download"
         },
         {
+          title: "Radiographs Upper Limb",
+          file: "https://drive.google.com/file/d/12SEVwh5Leg1qqOkXz3eCQcSKfNEZkRFE/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=12SEVwh5Leg1qqOkXz3eCQcSKfNEZkRFE&export=download"
+        },
+        {
           title: "LL (1)",
           type: "video",
           file: "https://drive.google.com/file/d/1If_GMgyVJR7s0vN1nj-bWHleifFX0iKa/view?usp=drivesdk",
