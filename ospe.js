@@ -135,6 +135,11 @@ const OSPE_DATA = {
           download: "https://drive.google.com/uc?id=1DAVLvPTc8KllRiSnXex5sCuaPB0UFYh2&export=download"
         },
         {
+          title: "Lower Limb Models - Radiographs",
+          file: "https://drive.google.com/file/d/1j7E9FFQmEoFdGn52PdSKB3_3Qa4TLJGC/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1j7E9FFQmEoFdGn52PdSKB3_3Qa4TLJGC&export=download"
+        },
+        {
           title: "LL (1)",
           type: "video",
           file: "https://drive.google.com/file/d/1If_GMgyVJR7s0vN1nj-bWHleifFX0iKa/view?usp=drivesdk",
