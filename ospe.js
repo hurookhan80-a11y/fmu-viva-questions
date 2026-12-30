@@ -2,7 +2,7 @@
 // OSPE PDFs are listed here only. The website reads this file and builds
 // the OSPE pages from it, so no page ever needs to be rewritten.
 //
-// Structure: Block A / Block B / Block C only (no subject division).
+// Structure: Block A / Block B / Block C, plus Anatomy OSPE Modified folder.
 // Each PDF is one entry: { title: "...", file: "...", download: "..." }
 //   title    — written exactly as given, never reworded.
 //   file     — Open PDF link: a path inside this repository, e.g.
@@ -290,6 +290,53 @@ const OSPE_DATA = {
           ]
         }
       ]
+    },
+    {
+      id: "anatomy-ospe-modified",
+      name: "Anatomy OSPE Modified",
+      pdfs: [
+        {
+          title: "EMBRYO OSPE KLM",
+          file: "https://drive.google.com/file/d/1NTyeGyWkCczVY56xqOoCRolS_Gv06bcV/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1NTyeGyWkCczVY56xqOoCRolS_Gv06bcV&export=download"
+        },
+        {
+          title: "EMBRYO OSPE LANGMAN",
+          file: "https://drive.google.com/file/d/13IWIrnAyJAcaX5dDmGmlEvzF44QViFGD/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=13IWIrnAyJAcaX5dDmGmlEvzF44QViFGD&export=download"
+        },
+        {
+          title: "KLM OSPE Block-A",
+          file: "https://drive.google.com/file/d/1vTNBR85M-b4GqSjivvO7TVJ-xxx72JiR/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1vTNBR85M-b4GqSjivvO7TVJ-xxx72JiR&export=download"
+        },
+        {
+          title: "KLM OSPE BLOCK-B",
+          file: "https://drive.google.com/file/d/1MxwGB-U0pfKdPDQyh_t2wreGAZwNfZLQ/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1MxwGB-U0pfKdPDQyh_t2wreGAZwNfZLQ&export=download"
+        },
+        {
+          title: "KLM OSPE BLOCK-C",
+          file: "https://drive.google.com/file/d/1DPCSWtA8M3rhydsN2IzScSY1CNTwN96n/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1DPCSWtA8M3rhydsN2IzScSY1CNTwN96n&export=download"
+        },
+        {
+          title: "SNELL OSPE BLOCK-A",
+          file: "https://drive.google.com/file/d/1na5TmLIQtiG5E9HQoiRfDynFcVNmzZCJ/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1na5TmLIQtiG5E9HQoiRfDynFcVNmzZCJ&export=download"
+        },
+        {
+          title: "SNELL OSPE BLOCK-B",
+          file: "https://drive.google.com/file/d/1aeBN2GpDZGFNDyizpp7K9l49pTRlCc9t/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1aeBN2GpDZGFNDyizpp7K9l49pTRlCc9t&export=download"
+        },
+        {
+          title: "SNELL OSPE BLOCK-C",
+          file: "https://drive.google.com/file/d/1nZK-v9yAbGG2CfWTTIuolcwBDpVA1wM2/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1nZK-v9yAbGG2CfWTTIuolcwBDpVA1wM2&export=download"
+        }
+      ]
     }
+
   ]
 };
