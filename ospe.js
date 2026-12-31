@@ -216,6 +216,11 @@ const OSPE_DATA = {
           download: "https://drive.google.com/uc?id=1N8U55to-jrmoXlgwpAHTlOH0rrFkpJ-2&export=download"
         },
         {
+          title: "Block C Flash Card Key",
+          file: "https://drive.google.com/file/d/19cmkJZ0yXaBUEmTVIfIbuzzEG3eSS9dY/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=19cmkJZ0yXaBUEmTVIfIbuzzEG3eSS9dY&export=download"
+        },
+        {
           title: "Physio OSPE Material 1st Yr MBBS",
           file: "https://drive.google.com/file/d/1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2/view?usp=drivesdk",
           download: "https://drive.google.com/uc?id=1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2&export=download"
