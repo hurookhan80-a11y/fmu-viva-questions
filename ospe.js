@@ -145,6 +145,11 @@ const OSPE_DATA = {
           download: "https://drive.google.com/uc?id=12SEVwh5Leg1qqOkXz3eCQcSKfNEZkRFE&export=download"
         },
         {
+          title: "Upper Limb X-Rays",
+          file: "https://drive.google.com/file/d/1h-1c6QXo2HgZXdBxp5w2jM5Zn2ORryU3/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1h-1c6QXo2HgZXdBxp5w2jM5Zn2ORryU3&export=download"
+        },
+        {
           title: "Upper Limb Labelled Models",
           file: "https://drive.google.com/file/d/1iicvAakd2NXrgBHuYbcvqSL2xfqQ_Y3w/view?usp=drivesdk",
           download: "https://drive.google.com/uc?id=1iicvAakd2NXrgBHuYbcvqSL2xfqQ_Y3w&export=download"
