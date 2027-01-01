@@ -72,6 +72,16 @@ const OSPE_DATA = {
           title: "Physio OSPE Material 1st Yr MBBS",
           file: "https://drive.google.com/file/d/1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2/view?usp=drivesdk",
           download: "https://drive.google.com/uc?id=1WmXuAU25ASbu8XOqV9Gr9b8YOsApdMt2&export=download"
+        },
+        {
+          title: "Embryology Cards for Block A",
+          file: "https://drive.google.com/file/d/1G8C2IlPBnqU1ppvUtRk5hl0PXhtz1114/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1G8C2IlPBnqU1ppvUtRk5hl0PXhtz1114&export=download"
+        },
+        {
+          title: "Anatomy Block A Labelled",
+          file: "https://drive.google.com/file/d/1fhWHs_65H3Acb8eezKC6V16KufM1-eY-/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1fhWHs_65H3Acb8eezKC6V16KufM1-eY-&export=download"
         }
       ]
     },
