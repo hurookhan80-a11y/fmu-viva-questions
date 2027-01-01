@@ -165,6 +165,11 @@ const OSPE_DATA = {
           download: "https://drive.google.com/uc?id=1iicvAakd2NXrgBHuYbcvqSL2xfqQ_Y3w&export=download"
         },
         {
+          title: "Gray's Remaining Figures",
+          file: "https://drive.google.com/file/d/1UwwwWa6ab1RM1sLbLOlIPCWEJm0wvex-/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?id=1UwwwWa6ab1RM1sLbLOlIPCWEJm0wvex-&export=download"
+        },
+        {
           title: "LL (1)",
           type: "video",
           file: "https://drive.google.com/file/d/1If_GMgyVJR7s0vN1nj-bWHleifFX0iKa/view?usp=drivesdk",
